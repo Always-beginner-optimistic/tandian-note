@@ -138,19 +138,28 @@ UNIQUE KEY `uk_user_voucher` (`user_id`, `voucher_id`)   -- tb_voucher_order
 
 ### 3.3 修改本地配置
 
-编辑 `src/main/resources/application.yaml`：
+`src/main/resources/application.yaml` 中的连接信息全部走环境变量，括号内为未设置时的默认值：
 
 ```yaml
 server:
-  port: 8088
+  port: ${SERVER_PORT:8088}
 spring:
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/hmdp?useSSL=false&serverTimezone=UTC
-    username: root
-    password: 你的密码
+    url: ${MYSQL_URL:jdbc:mysql://127.0.0.1:3306/hmdp?useSSL=false&serverTimezone=UTC}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
   redis:
-    host: 127.0.0.1
-    port: 6379
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+```
+
+本地开发直接用默认值即可；密码不同时设一下环境变量，不必改动受版本控制的文件：
+
+```bash
+# Windows PowerShell
+$env:MYSQL_PASSWORD = "你的密码"
+# Linux / macOS
+export MYSQL_PASSWORD=你的密码
 ```
 
 ### 3.4 启动
